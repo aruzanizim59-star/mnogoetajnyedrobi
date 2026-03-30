@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Многоэтажные дроби</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: #f5f3ef;
+        overflow-x: hidden;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 48px;
+        margin-top: 20px;
+    }
+
+    .poster {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+    }
+
+    .card {
+        position: absolute;
+        background: white;
+        padding: 15px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+    }
+
+    /* Расположение */
+    .what { top: 120px; left: 5%; width: 250px; }
+    .how { top: 120px; right: 5%; width: 260px; }
+    .example { top: 320px; left: 10%; width: 260px; cursor: pointer; }
+    .practice { top: 300px; right: 10%; width: 280px; }
+    .test { bottom: 100px; left: 15%; width: 260px; }
+    .mistake { bottom: 100px; right: 15%; width: 260px; }
+    .tip { top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; background:#fdf6e3;}
+
+    button {
+        margin-top: 5px;
+        padding: 5px 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: black;
+        color: white;
+    }
+
+    input {
+        width: 80px;
+        padding: 5px;
+        margin-top: 5px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .correct {
+        background: #c8f7c5;
+    }
+
+    .wrong {
+        background: #f7c5c5;
+    }
+
+    .options button {
+        display: block;
+        margin: 5px 0;
+        background: #eee;
+        color: black;
+    }
+
+</style>
+</head>
+
+<body>
+
+<h1>Многоэтажные дроби</h1>
+
+<div class="poster">
+
+    <!-- Что это -->
+    <div class="card what">
+        <h3>Что это?</h3>
+        <p>Дробь, в которой числитель или знаменатель — тоже дробь.</p>
+        <p><b>Пример:</b><br>
+        (1/2) / (3/4)</p>
+    </div>
+
+    <!-- Как решать -->
+    <div class="card how">
+        <h3>Как решать?</h3>
+        <p>1. Перепиши как деление</p>
+        <p>2. Заменяй деление на умножение</p>
+        <p>3. Переверни вторую дробь</p>
+        <p>4. Сократи</p>
+    </div>
+
+    <!-- Пример -->
+    <div class="card example" onclick="toggleExample()">
+        <h3>Пример (нажми)</h3>
+        <div id="exampleContent" class="hidden">
+            <p>(2/3) ÷ (4/5)</p>
+            <p>= (2/3) × (5/4)</p>
+            <p>= 10/12</p>
+            <p>= 5/6</p>
+        </div>
+    </div>
+
+    <!-- Практика -->
+    <div class="card practice">
+        <h3>Попробуй сам</h3>
+
+        <p>(1/2) ÷ (3/5)</p>
+        <input id="ans1">
+        
+        <p>(4/7) ÷ (2/3)</p>
+        <input id="ans2">
+
+        <br>
+        <button onclick="checkAnswers()">Проверить</button>
+    </div>
+
+    <!-- Тест -->
+    <div class="card test">
+        <h3>Выбери ответ</h3>
+
+        <p>(3/4) ÷ (1/2)</p>
+        <div class="options">
+            <button onclick="checkTest(this, false)">3/8</button>
+            <button onclick="checkTest(this, true)">3/2</button>
+            <button onclick="checkTest(this, false)">1/2</button>
+        </div>
+    </div>
+
+    <!-- Ошибка -->
+    <div class="card mistake">
+        <h3>Где ошибка?</h3>
+        <p>(2/3) ÷ (1/4) = 2/12 ❌</p>
+
+        <div class="options">
+            <button onclick="showMistake(false)">Неправильно сложили</button>
+            <button onclick="showMistake(true)">Не перевернули дробь</button>
+        </div>
+
+        <p id="mistakeText"></p>
+    </div>
+
+    <!-- Совет -->
+    <div class="card tip">
+        <h3>Совет 💡</h3>
+        <p>Деление дробей = умножение на перевёрнутую!</p>
+    </div>
+
+</div>
+
+<script>
+
+function toggleExample() {
+    let el = document.getElementById("exampleContent");
+    el.classList.toggle("hidden");
+}
+
+function checkAnswers() {
+    let a1 = document.getElementById("ans1");
+    let a2 = document.getElementById("ans2");
+
+    if(a1.value == "5/6") {
+        a1.classList.add("correct");
+    } else {
+        a1.classList.add("wrong");
+    }
+
+    if(a2.value == "6/7") {
+        a2.classList.add("correct");
+    } else {
+        a2.classList.add("wrong");
+    }
+}
+
+function checkTest(btn, correct) {
+    if(correct) {
+        btn.classList.add("correct");
+    } else {
+        btn.classList.add("wrong");
+    }
+}
+
+function showMistake(correct) {
+    let text = document.getElementById("mistakeText");
+
+    if(correct) {
+        text.innerHTML = "Правильно! Нужно было перевернуть вторую дробь.";
+    } else {
+        text.innerHTML = "Нет, ошибка в другом.";
+    }
+}
+
+</script>
+
+</body>
+</html>
